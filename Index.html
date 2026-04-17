@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FisioLinkTree | Central do Fisioterapeuta Hospitalar</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #d9eef7 0%, #c0e0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        /* sutis elementos de ambiente hospitalar (ondas suaves, ícones decorativos) */
+        body::before {
+            content: "⚕️";
+            font-size: 220px;
+            position: absolute;
+            bottom: 0;
+            left: -60px;
+            opacity: 0.08;
+            pointer-events: none;
+            transform: rotate(5deg);
+            font-family: system-ui, 'Segoe UI', sans-serif;
+        }
+
+        body::after {
+            content: "🩺";
+            font-size: 180px;
+            position: absolute;
+            top: 10%;
+            right: -40px;
+            opacity: 0.07;
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+
+        /* card principal estilo "vidro fosco clean" com toque hospitalar */
+        .linktree-card {
+            max-width: 640px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 32, 64, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem 2.5rem;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .linktree-card:hover {
+            transform: scale(1.01);
+        }
+
+        /* cabeçalho com identidade hospitalar */
+        .profile {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .icon-circle {
+            background: linear-gradient(135deg, #1E6F5C, #289672);
+            width: 90px;
+            height: 90px;
+            border-radius: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 12px 18px -8px rgba(30, 111, 92, 0.3);
+            transition: all 0.2s;
+        }
+
+        .icon-circle i {
+            font-size: 46px;
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #145c4a, #1f7a62);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef4fc;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1b6b58;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(2px);
+            border: 0.5px solid rgba(30, 111, 92, 0.2);
+        }
+
+        .badge i {
+            font-size: 0.75rem;
+            margin-right: 6px;
+        }
+
+        .subhead {
+            color: #3a5e6e;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 12px;
+            border-top: 1px dashed #cbdbe6;
+            display: inline-block;
+            padding-top: 8px;
+        }
+
+        /* grade de links moderna estilo LinkTree */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0 1.8rem;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 80px;
+            text-decoration: none;
+            color: #1e2f3a;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02), 0 2px 2px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(30, 111, 92, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .link-left i {
+            font-size: 1.6rem;
+            width: 32px;
+            text-align: center;
+            color: #1f7a62;
+            transition: transform 0.2s;
+        }
+
+        .link-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .link-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            color: #123e33;
+        }
+
+        .link-desc {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #6f8f9c;
+            margin-top: 2px;
+        }
+
+        .link-arrow {
+            color: #90b4b0;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        /* hover com identidade hospitalar + fisioterapia */
+        .link-btn:hover {
+            background: #f0fbf9;
+            border-color: #289672;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 24px -12px rgba(30, 111, 92, 0.25);
+        }
+
+        .link-btn:hover .link-left i {
+            transform: scale(1.08);
+            color: #0e5948;
+        }
+
+        .link-btn:hover .link-arrow {
+            transform: translateX(5px);
+            color: #1e6f5c;
+        }
+
+        /* rodapé clean */
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5f7e8c;
+            margin-top: 1.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(30, 111, 92, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            font-size: 0.7rem;
+            color: #289672;
+        }
+
+        .heart {
+            color: #c44f6c;
+            font-size: 0.75rem;
+        }
+
+        /* responsividade mobile */
+        @media (max-width: 500px) {
+            .linktree-card {
+                padding: 1.5rem;
+            }
+            .link-btn {
+                padding: 0.85rem 1.2rem;
+            }
+            .link-left i {
+                font-size: 1.4rem;
+                width: 28px;
+            }
+            .link-title {
+                font-size: 0.95rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .icon-circle {
+                width: 75px;
+                height: 75px;
+            }
+            .icon-circle i {
+                font-size: 38px;
+            }
+        }
+
+        /* pequena animação de entrada suave */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .linktree-card {
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="linktree-card">
+    <div class="profile">
+        <div class="icon-circle">
+            <i class="fas fa-hand-holding-heart"></i> <!-- ícone de cuidado + fisioterapia -->
+        </div>
+        <h1>Fisio <span style="color: #1e6f5c;">|</span> Plantão</h1>
+        <div class="badge">
+            <i class="fas fa-stethoscope"></i> Terapia Intensiva & Reabilitação
+        </div>
+        <div class="subhead">
+            <i class="fas fa-clock"></i> Ferramentas essenciais • Hospital Dia
+        </div>
+    </div>
+
+    <div class="links-container">
+        <!-- 1. Panorama do Plantão (Formulário) -->
+        <a href="https://docs.google.com/forms/d/1bAkNTbbWxxfnY9XQ5Ps5VC72qc6z2ftomFfXbG2UOQY/viewform?edit_requested=true" 
+           class="link-btn" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+                <i class="fas fa-chalkboard-user"></i>
+                <div class="link-text">
+                    <span class="link-title">Panorama do Plantão</span>
+                    <span class="link-desc">Visão geral / indicadores e demanda</span>
+                </div>
+            </div>
+            <div class="link-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- 2. Repositório de ferramentas (FisioPlataforma) -->
+        <a href="https://rcs1992.github.io/FisioPlataforma/" 
+           class="link-btn" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+                <i class="fas fa-toolbox"></i>
+                <div class="link-text">
+                    <span class="link-title">Repositório de Ferramentas</span>
+                    <span class="link-desc">Materiais, escalas e guias práticos</span>
+                </div>
+            </div>
+            <div class="link-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- 3. Diário de atividades (Google Script) -->
+        <a href="https://script.google.com/macros/s/AKfycbzIc5PFKEIaCYuzumtSBuPTnj3UfOFLwbA74pKc6Cv9lcxW0SiDP9JYZdHjy2DAY1k/exec" 
+           class="link-btn" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+                <i class="fas fa-calendar-check"></i>
+                <div class="link-text">
+                    <span class="link-title">Diário de Atividades</span>
+                    <span class="link-desc">Registro diário / evoluções</span>
+                </div>
+            </div>
+            <div class="link-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- 4. Nova Passagem de Plantão -->
+        <a href="https://script.google.com/macros/s/AKfycbww1Mebj39XeJ9vdaVFuApiDaMbgVTl4vzX8EJ-QraIv5v30NwFRimt3-iv0NYIgb8t/exec" 
+           class="link-btn" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+                <i class="fas fa-notes-medical"></i>
+                <div class="link-text">
+                    <span class="link-title">Nova Passagem de Plantão</span>
+                    <span class="link-desc">Transferência de caso / comunicação</span>
+                </div>
+            </div>
+            <div class="link-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+        </a>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-hospital-user"></i>
+        <span>Fisioterapia hospitalar • Acesso rápido aos recursos essenciais</span>
+        <i class="fas fa-heart heart"></i>
+    </div>
+</div>
+
+</body>
+</html>
